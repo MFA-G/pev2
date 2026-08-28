@@ -25,6 +25,7 @@ import { HighlightType, Property } from "@/enums"
 import { json_, pgsql_ } from "@/filters"
 import type { Node } from "@/interfaces"
 import { findNodeById } from "@/services/help-service"
+import { parsingErrorIssueUrl } from "@/services/issue-service"
 import { store } from "@/store"
 import {
   HighlightedNodeIdKey,
@@ -438,7 +439,7 @@ function updateNodeSize(node: Node, size: [number, number]) {
             PEV2 <i>version {{ version }}</i>
           </span>
           <a
-            href="https://github.com/dalibo/pev2/issues/new?template=parsing_error.md&labels=parsing&title=Failed+to+parse+plan"
+            :href="parsingErrorIssueUrl(planSource, version)"
             target="_blank"
             class="btn btn-primary ms-auto"
             >Open an issue on Github</a
